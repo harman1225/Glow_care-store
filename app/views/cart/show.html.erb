@@ -1,0 +1,47 @@
+<h2>Your Cart 🛒</h2>
+
+<% if @products.any? %>
+  <table>
+    <tr>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+
+    <% total = 0 %>
+
+    <% @products.each do |product| %>
+      <% qty = @cart[product.id.to_s] %>
+      <% subtotal = product.price * qty %>
+      <% total += subtotal %>
+
+      <tr>
+        <td><%= product.name %></td>
+        <td>$<%= product.price %></td>
+
+        <td>
+          <form action="<%= update_cart_path(product.id) %>" method="post">
+            <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+            <input type="number" name="quantity" value="<%= qty %>" min="1">
+            <button>Update</button>
+          </form>
+        </td>
+
+        <td>$<%= subtotal %></td>
+
+        <td>
+          <%= button_to "Remove", remove_from_cart_path(product.id), method: :post %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+
+  <h3>Total: $<%= total %></h3>
+
+  <%= link_to "Checkout 💳", new_order_path, class: "btn btn-success" %>
+
+<% else %>
+  <p>Your cart is empty</p>
+<% end %>

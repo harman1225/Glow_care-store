@@ -1,0 +1,32 @@
+<div class="container mt-4">
+
+  <h1 class="text-center">💄 GlowCare Beauty Store</h1>
+
+  <!-- CATEGORY BUTTONS -->
+  <div class="text-center mb-4">
+    <% @categories.each do |category| %>
+      <%= link_to category.name, root_path(category: category.id), class: "btn btn-outline-primary m-1" %>
+    <% end %>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="row">
+    <% @products.each do |product| %>
+      <div class="col-md-3 mb-4">
+        <div class="card p-3 shadow-sm text-center">
+          <h5><%= product.name %></h5>
+          <p><%= product.description %></p>
+          <h6 class="text-success">$<%= product.price %></h6>
+
+          <%= button_to "Add to Cart", add_to_cart_path(product.id), method: :post %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="text-center">
+    <%= paginate @products %>
+  </div>
+
+</div>

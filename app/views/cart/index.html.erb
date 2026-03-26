@@ -1,0 +1,11 @@
+<h2>Your Cart 🛒</h2>
+
+<% @products.each do |product| %>
+  <div>
+    <h5><%= product.name %></h5>
+    <p>Quantity: <%= @cart[product.id.to_s] %></p>
+    <p>Price: $<%= product.price %></p>
+
+    <%= button_to "Remove", remove_from_cart_path(product), method: :delete %>
+  </div>
+<% end %>

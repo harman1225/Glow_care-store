@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fdf8f5;
+  color: #2a2020;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+.page-header { text-align: center; padding: 40px 20px 20px; }
+.page-header h1 { font-size: 2.4rem; color: #c9626b; margin-bottom: 20px; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  padding: 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #f0d5d9;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(200,100,110,0.15);
+}
+
+.product-img { width: 100%; height: 180px; object-fit: cover; }
+.product-img.placeholder {
+  background: #f5e6e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9626b;
+}
+
+.card-body { padding: 16px; }
+.category-tag { font-size: 0.72rem; color: #c9626b; text-transform: uppercase; letter-spacing: 0.1em; }
+.card-body h3 { margin: 6px 0 4px; font-size: 1.1rem; }
+.card-body p { font-size: 0.85rem; color: #7a6060; margin-bottom: 12px; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.price { color: #c9626b; font-size: 1.2rem; }
+
+.btn, .btn-add {
+  background: #c9626b;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover, .btn-add:hover { background: #b54b55; }
+
+.cart-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0d5d9;
+}
+
+input[type="text"], input[type="number"], select {
+  padding: 8px 12px;
+  border: 1px solid #f0d5d9;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  margin: 4px;
+}
+
+.filters { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+.filters a {
+  padding: 6px 18px;
+  border: 1.5px solid #f0d5d9;
+  border-radius: 30px;
+  color: #7a6060;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.filters a:hover { border-color: #c9626b; color: #c9626b; }
